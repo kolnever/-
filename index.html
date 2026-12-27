@@ -1,0 +1,54 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новый год у Ильи</title>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#10203f;--snow:#f5f8ff;--gold:#ffc857;--red:#c9354a}
+*{box-sizing:border-box}body{margin:0;background:var(--night);color:var(--snow);font:18px/1.6 Nunito,sans-serif}
+main,header{max-width:680px;margin:auto;padding:24px 18px}
+h1,h2{font-family:Lobster,cursive;font-weight:400;line-height:1.15;color:var(--gold)}
+h1{font-size:clamp(42px,12vw,72px);margin:20px 0}h2{font-size:34px;margin:44px 0 8px}
+.lights{display:flex;justify-content:space-around}.lights i{width:12px;height:18px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px currentColor;color:var(--gold)}
+.lights i:nth-child(3n){background:var(--red);color:var(--red)}.lights i:nth-child(3n+1){background:#5fd3a5;color:#5fd3a5}
+img{display:block;width:100%;border-radius:14px}
+a.btn,button{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:40px;padding:14px 28px;font:700 18px Nunito,sans-serif;text-decoration:none;cursor:pointer}
+form{background:var(--snow);color:var(--night);padding:20px;border-radius:18px}
+label{display:block;font-weight:700;margin-bottom:14px}
+input:not([type=hidden]),select{display:block;width:100%;margin-top:4px;padding:12px;font:inherit;border:1px solid #9aa8c7;border-radius:10px;background:#fff;color:var(--night)}
+small{display:block;margin:10px 0}#ok{display:none;text-align:center;padding:60px 18px}
+</style></head><body>
+<div id="page">
+<header>
+<div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h1>Новый год у Ильи!</h1>
+<p><b>Смирнов Илья Валерьевич приглашает всех к себе домой праздновать Новый год.</b> 31 декабря ждём вас: ёлочное настроение, фильмы и вкусный стол.</p>
+<a class="btn" href="#form">Хочу прийти</a>
+</header>
+<main>
+<h2>Крутой телевизор</h2><p>Большой LG на стене: включаем новогодние фильмы и смотрим всей компанией.</p><img src="img/tv.jpg" alt="Телевизор на стене">
+<h2>Диван для отдыха</h2><p>После салата оливье нет ничего лучше, чем развалиться на мягком диване с подушками и не вставать до следующего года.</p>
+<h2>Игровое место</h2><p>Компьютер, клавиатура, наушники и микрофон. Диджей этой ночи найдётся быстро.</p><img src="img/pc.jpg" alt="Компьютерный стол">
+<h2>Уютная кухня</h2><p>Здесь рождаются праздничные блюда: духовка, аэрогриль, чайник и стол для ночных разговоров.</p><img src="img/kitchen.jpg" alt="Кухня">
+<h2>Легендарный холодильник</h2><p>Соусы, огурчики и запасы на всю ночь. Что-нибудь вкусное точно найдётся.</p><img src="img/fridge.jpg" alt="Открытый холодильник">
+<h2>Прихожая</h2><p>Разувайтесь и проходите. Место для ваших кроссовок уже готово!</p><img src="img/hall.jpg" alt="Прихожая с обувью">
+<h2 id="form">Заявка на вход</h2>
+<form action="https://formsubmit.co/kolnever1@gmail.com" method="POST" enctype="multipart/form-data" id="f">
+<input type="hidden" name="_subject" value="Заявка на Новый год к Илье">
+<input type="hidden" name="_next" id="next">
+<label>Имя<input name="Имя" required></label>
+<label>Телефон<input type="tel" name="Телефон" required></label>
+<label>Почта<input type="email" name="email" required></label>
+<label>Пол<select name="Пол" required><option value="">Выберите</option><option>Мужской</option><option>Женский</option></select></label>
+<label>Сколько лет<input type="number" name="Возраст" min="1" max="120" required></label>
+<label>Ваше фото (до 5 МБ)<input type="file" name="attachment" id="photo" accept="image/*" required></label>
+<label><input type="checkbox" required> Согласен отправить эти данные и фото организатору</label>
+<small>Заявка придёт на kolnever1@gmail.com через сервис FormSubmit. Данные нужны только для списка гостей.</small>
+<button>Отправить заявку</button>
+</form>
+</main></div>
+<div id="ok"><h1>С наступающим!</h1><p>Заявка отправлена. Илья свяжется с вами и пришлёт адрес.</p><p style="font-size:80px">🎄🎉🥂</p></div>
+<script>
+document.getElementById('next').value=location.origin+location.pathname+'?ok=1';
+document.getElementById('photo').onchange=e=>{const i=e.target;i.setCustomValidity(i.files[0]&&i.files[0].size>5e6?'Фото больше 5 МБ':'');i.reportValidity()};
+if(new URLSearchParams(location.search).has('ok')){document.getElementById('page').style.display='none';document.getElementById('ok').style.display='block'}
+</script></body></html>
